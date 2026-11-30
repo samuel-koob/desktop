@@ -12,7 +12,7 @@ on:
         default: false
 
 env:
-  NODE_VERSION: 24.22.1
+  NODE_VERSION: 24.22.2
 
 jobs:
   version:
@@ -87,13 +87,13 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           arch: x64
       - name: Build production app
-        run: yarn build:prod
+        run: npm run build:prod
         env:
           npm_config_arch: x64
           TARGET_ARCH: x64
       - name: Package Windows installer
         if: runner.os == 'Windows'
-        run: yarn package
+        run: npm run package
         env:
           npm_config_arch: x64
       - name: Package .deb and .rpm
